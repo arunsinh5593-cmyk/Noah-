@@ -1,0 +1,21 @@
+# Noah AI — iPhone 15 web prototype
+
+## What this is
+A small installable-style web app prototype with English/Hindi/Gujarati UI selection, sample chat responses, speech synthesis, and optional browser speech recognition. It is NOT a native iOS IPA and is NOT connected to a live AI model.
+
+## Install on iPhone 15 (no computer)
+1. This folder must first be hosted on an HTTPS website. A local ZIP cannot be installed as an iPhone app directly.
+2. From iPhone Safari, open the hosted website URL.
+3. Tap Share -> Add to Home Screen.
+4. Enable "Open as Web App" if shown, then tap Add.
+5. Open Noah from the Home Screen. Allow microphone access if Safari asks. If speech recognition is unavailable, use typing.
+
+## Important limitations
+- A hosted HTTPS URL is required for the Home Screen web-app installation and service worker/offline caching.
+- Browser speech recognition support varies; typed chat is the fallback.
+- Sample replies are local and scripted. Add a secure backend and an AI API before treating this as a real assistant.
+- A web app cannot provide a true always-on "Hey Noah" listener or unrestricted control of iPhone apps/settings.
+- Never put an API secret in browser JavaScript. Keep API keys on a secure server.
+
+## Next step for a real iOS app
+A native iOS app requires building/signing with Xcode on a Mac or a managed cloud macOS build service, then installing via TestFlight or another Apple-approved distribution route. iOS background execution is restricted; audio background mode is not a blanket permission for an always-listening wake word.

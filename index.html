@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a35"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Noah AI">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Noah AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e35;--line:#2a3859;--ink:#f3f6ff;--muted:#aab7d1;--blue:#4e8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b50,var(--bg) 60%);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh}
+main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+header,.panel{background:#151e35eF;border:1px solid var(--line);border-radius:20px;padding:16px}
+header{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9ad8ff,#3677e8 55%,#182f75);font-weight:800;font-size:22px;box-shadow:0 0 25px #4389ef55}
+h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}header small{font-size:12px}
+select,input,button{font:inherit}select{margin-left:auto;background:#202d4a;color:var(--ink);border:1px solid var(--line);padding:9px;border-radius:12px}
+.center{text-align:center}.orb{width:86px;height:86px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b4e5ff,#4386f4 55%,#192e70);font-size:30px;box-shadow:0 0 34px #4389ef66}
+button{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#202d4a;color:var(--ink);cursor:pointer}
+.primary{background:var(--blue);border-color:var(--blue);color:white}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+#messages{height:270px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px}
+.msg{max-width:88%;padding:11px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.45;font-size:14px}
+.bot{align-self:flex-start;background:#202d4a}.user{align-self:flex-end;background:#315b9c}
+form{display:flex;gap:8px;margin-top:10px}input{min-width:0;flex:1;background:#0d162a;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{font-size:13px;padding:9px 11px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:13px;color:#9cc5ff;min-height:20px}
+</style></head>
+<body><main>
+<header><div class="logo">N</div><div style="flex:1"><h1>NOAH AI</h1><small>Your personal voice companion · iPhone demo</small></div>
+<select id="lang" aria-label="Language"><option value="en-US">English</option><option value="hi-IN">हिन्दी</option><option value="gu-IN">ગુજરાતી</option></select></header>
+<section class="panel center"><div class="orb">N</div><b id="greeting">Hello! I'm Noah.</b><p class="muted" style="font-size:13px;margin:7px 0 14px">Talk or type to try the prototype.</p>
+<div class="actions"><button class="primary" id="mic">🎙️ Start speaking</button><button id="stop">Stop voice</button></div><p class="status" id="status">Ready · Demo mode</p></section>
+<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b>Conversation</b><button id="clear">Clear</button></div>
+<div id="messages" aria-live="polite"><div class="msg bot">Hi! I'm Noah. You can speak or type in English, Hindi, or Gujarati. This prototype uses sample replies, not a live AI service.</div></div>
+<form id="form"><input id="input" placeholder="Message Noah…" autocomplete="off"><button class="primary">Send</button></form></section>
+<section class="panel"><b>Try asking</b><div class="quick" style="margin-top:11px">
+<button data-msg="નમસ્તે Noah, કેમ છો?">Gujarati hello</button><button data-msg="मुझे एक मज़ेदार चुटकुला सुनाओ">Hindi joke</button><button data-msg="What time is it?">What time is it?</button><button data-msg="I'm feeling sad">I'm feeling sad</button><button data-msg="What can you do?">Help</button></div></section>
+<section class="panel"><b>What this version can and cannot do</b><p class="note">This is an installable-style web prototype. It can chat with sample local responses and speak replies where iOS/browser voices are available. Microphone speech recognition depends on Safari support and may not be available; typing always works.</p><p class="note">It does not have unrestricted phone access, a true always-listening wake word, or background microphone access. It is not connected to a live AI model. Never enter passwords, banking details, or private secrets.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), messages=$('messages');let rec=null;
+function add(t,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=$('lang').value;speechSynthesis.speak(u)}
+function answer(q){let s=q.toLowerCase(),l=$('lang').value,r;
+if(/નમસ્તે|કેમ છો|ગુજરાતી/.test(s)||l==='gu-IN'&&/hello|hi/.test(s))r='નમસ્તે! હું Noah છું. તમે કેમ છો? હું તમારી વાત સાંભળવા તૈયાર છું.';
+else if(/नमस्ते|कैसे हो|मज़ेदार|चुटकुला/.test(s)||l==='hi-IN'&&/hello|hi/.test(s))r='नमस्ते! मैं Noah हूँ। मैं आपकी मदद करने के लिए यहाँ हूँ। एक मुस्कान रखिए!';
+else if(/time|સમય|समय/.test(s))r='The time is '+new Date().toLocaleTimeString(l,{hour:'numeric',minute:'2-digit'})+'.';
+else if(/sad|ઉદાસ|दुखी|દુઃખી/.test(s))r=l==='gu-IN'?'તમને આવું લાગે છે તે સાંભળીને દુઃખ થયું. જો તમે ઇચ્છો તો મને કહી શકો કે શું થયું.':l==='hi-IN'?'यह सुनकर दुख हुआ कि आप उदास महसूस कर रहे हैं। अगर चाहें तो मुझे बता सकते हैं कि क्या हुआ।':'I’m sorry you’re feeling this way. I’m here to listen if you want to tell me what happened.';
+else if(/joke|ચુટક|मज़ाक|चुटकुला/.test(s))r='Why did the phone wear glasses? Because it lost its contacts!';
+else if(/what can you do|help|શું કરી|क्या कर/.test(s))r='I can demonstrate simple multilingual chat, sample empathetic replies, time, and spoken responses. Real AI, app control, and wake-word features are not connected yet.';
+else r=l==='gu-IN'?'તમારો સંદેશ મળ્યો. આ Noah નો પ્રોટોટાઇપ છે; સંપૂર્ણ AI જવાબો માટે AI સેવા જોડવાની જરૂર છે.':l==='hi-IN'?'आपका संदेश मिल गया। यह Noah का प्रोटोटाइप है; असली AI जवाबों के लिए AI सेवा जोड़नी होगी।':'I received your message. This is a prototype with sample replies; connect an AI service for open-ended conversations.';
+add(r);speak(r)}
+function send(v){v=(v||'').trim();if(!v)return;add(v,'user');$('input').value='';setTimeout(()=>answer(v),180)}
+$('form').addEventListener('submit',e=>{e.preventDefault();send($('input').value)});
+document.querySelectorAll('[data-msg]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.msg)));
+$('clear').onclick=()=>{messages.innerHTML='';add('Chat cleared. What would you like to try?')};
+$('stop').onclick=()=>{if(rec)rec.stop();if('speechSynthesis'in window)speechSynthesis.cancel();$('status').textContent='Voice stopped'};
+$('lang').onchange=()=>{$('greeting').textContent=$('lang').value==='gu-IN'?'નમસ્તે! હું Noah છું.':$('lang').value==='hi-IN'?'नमस्ते! मैं Noah हूँ।':"Hello! I'm Noah."};
+$('mic').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='Speech recognition unavailable in this Safari session. Please type.';return}
+try{rec=new SR();rec.lang=$('lang').value;rec.interimResults=false;rec.onstart=()=>$('status').textContent='Listening…';rec.onresult=e=>send(e.results[0][0].transcript);rec.onerror=e=>$('status').textContent='Microphone: '+e.error;rec.onend=()=>$('status').textContent='Ready · Demo mode';rec.start()}catch(e){$('status').textContent='Could not start microphone. Try typing.'}};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
